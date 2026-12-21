@@ -11,7 +11,7 @@ npm run package
 npm run check:package
 ```
 
-Select **Run Rattle Language** from the debug view after building to launch a development host. The package script type-checks and bundles both entry points with esbuild, leaves vscode external, writes bundled dependency license texts, and packages without node_modules. The extension identifier is BoolPlatforms.rattle-language. This is local development metadata. The package publisher is provisional. The package links to BoolPlatforms/rattle-vs-extention on GitHub. Bool Platforms is the author credit. No publishing token is configured.
+Select **Run Rattle Language** from the debug view after building to launch a development host. The package script type-checks and bundles both entry points with esbuild, leaves vscode external, writes bundled dependency license texts, and packages without node_modules. The extension identifier is RattleLanguage.rattle-language. The package links to BoolPlatforms/rattle-vs-extention on GitHub. Bool Platforms is the author credit. No publishing token is configured.
 
 ## Qualification
 

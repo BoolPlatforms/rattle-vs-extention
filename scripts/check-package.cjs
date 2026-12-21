@@ -68,6 +68,8 @@ async function verify() {
     ])
         assert.deepEqual(pkg[k], p[k]);
     assert(entries.get("extension.vsixmanifest").includes('Version="0.1.0"'));
+    assert.equal(pkg.publisher, "RattleLanguage");
+    assert(entries.get("extension.vsixmanifest").includes('Publisher="RattleLanguage"'));
     const readme = entries.get("extension/readme.md").toString("utf8");
     const { images } = require("./details.cjs");
     const repo = p.repository?.url.replace(/\.git$/, "");

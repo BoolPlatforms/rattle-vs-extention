@@ -4,7 +4,7 @@ The release workflow runs only on manual dispatch. Keep the repository, tag and 
 
 ## 1. Owner-managed identity
 
-The owner manages [BoolPlatforms/rattle-vs-extention](https://github.com/BoolPlatforms/rattle-vs-extention). Bool Platforms is the author credit. Confirm ownership of the provisional BoolPlatforms publisher before releasing.
+The owner manages [BoolPlatforms/rattle-vs-extention](https://github.com/BoolPlatforms/rattle-vs-extention). Bool Platforms is the author credit. Use RattleLanguage as the Microsoft Marketplace publisher ID and RATTLE_PUBLISHER value.
 
 The package uses main for README images so they work after the first public push. Verify that media/icon.png and docs/editor.png, docs/goal.png and docs/verified.png load while signed out. Keep those paths stable. The visual guide uses local images.
 

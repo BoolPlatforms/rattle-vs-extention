@@ -22,7 +22,7 @@
   },
   "displayName": "Rattle Language",
   "description": "Edit Rattle contracts and AnTT proofs. Explore completions, inspect proof goals and check your toolchain. By Bool Platforms.",
-  "publisher": "BoolPlatforms",
+  "publisher": "RattleLanguage",
   "license": "Apache-2.0",
   "icon": "media/icon.png",
   "engines": {
