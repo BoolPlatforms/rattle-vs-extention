@@ -1,0 +1,32 @@
+{
+  "Definition": {
+    "prefix": "def",
+    "body": [
+      "${1:identity} : (A : Type 0) → A → A",
+      "${1:identity} A x = x"
+    ],
+    "description": "Definition"
+  },
+  "Import": {
+    "prefix": "from",
+    "body": [
+      "from ${1:std.Path} use ${2:refl}"
+    ],
+    "description": "Import"
+  },
+  "Proof goal": {
+    "prefix": "goal",
+    "body": [
+      "?${1:goal}"
+    ],
+    "description": "Proof goal"
+  },
+  "Public specification": {
+    "prefix": "abbrev",
+    "body": [
+      "abbrev pub ${1:name} : ${2:Type 1}",
+      "${1:name} = ${3:Type 0}"
+    ],
+    "description": "Public specification"
+  }
+}

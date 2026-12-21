@@ -1,0 +1,493 @@
+{
+  "name": "rattle-language",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "vscode-languageclient": "9.0.1",
+    "vscode-languageserver": "9.0.1",
+    "vscode-languageserver-textdocument": "1.0.12"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@types/vscode": "1.96.0",
+    "@vscode/test-electron": "2.5.2",
+    "@vscode/vsce": "4.1.1",
+    "esbuild": "0.28.2",
+    "ovsx": "1.5.0",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3",
+    "vscode-oniguruma": "2.0.1",
+    "vscode-textmate": "9.4.1",
+    "yauzl-promise": "4.0.0"
+  },
+  "displayName": "Rattle Language",
+  "description": "Edit Rattle contracts and AnTT proofs. Explore completions, inspect proof goals and check your toolchain. By Bool Platforms.",
+  "publisher": "BoolPlatforms",
+  "license": "Apache-2.0",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Formatters",
+    "Snippets"
+  ],
+  "keywords": [
+    "rattle",
+    "antt",
+    "contracts",
+    "theorem proving",
+    "formal verification",
+    "language server",
+    "bazel",
+    "proof assistant"
+  ],
+  "galleryBanner": {
+    "color": "#0B192E",
+    "theme": "dark"
+  },
+  "main": "./dist/extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "onLanguage:rattle",
+    "onLanguage:antt",
+    "onView:rattle.proofs",
+    "onView:rattle.files"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Only local language features are available. Commands cannot run workspace programs."
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "npm run check && node scripts/build.cjs",
+    "test": "npm run build && tsc && node --test tests/*.test.cjs",
+    "test:host": "npm run build && node tests/host.cjs",
+    "vscode:prepublish": "npm run build",
+    "package": "node scripts/package.cjs",
+    "test:live": "node tests/live.cjs",
+    "check:package": "node scripts/check-package.cjs",
+    "format": "prettier --write \"src/**/*.ts\" \"scripts/**/*.cjs\" \"tests/**/*.cjs\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"scripts/**/*.cjs\" \"tests/**/*.cjs\""
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "rattle",
+        "aliases": [
+          "Rattle",
+          "rattle"
+        ],
+        "extensions": [
+          ".rt"
+        ],
+        "configuration": "./rattle-configuration.json",
+        "icon": {
+          "light": "./media/rattle.svg",
+          "dark": "./media/rattle.svg"
+        }
+      },
+      {
+        "id": "antt",
+        "aliases": [
+          "AnTT",
+          "antt"
+        ],
+        "extensions": [
+          ".antt"
+        ],
+        "configuration": "./antt-configuration.json",
+        "icon": {
+          "light": "./media/antt.svg",
+          "dark": "./media/antt.svg"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "rattle",
+        "scopeName": "source.rattle",
+        "path": "./syntaxes/rattle.tmLanguage.json"
+      },
+      {
+        "language": "antt",
+        "scopeName": "source.antt",
+        "path": "./syntaxes/antt.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "rattle",
+        "path": "./snippets/rattle.json"
+      },
+      {
+        "language": "antt",
+        "path": "./snippets/antt.json"
+      }
+    ],
+    "configuration": {
+      "title": "Rattle Language",
+      "properties": {
+        "rattle.bazelPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Absolute path to Bazel or Bazelisk."
+        },
+        "rattle.anttPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Absolute path to AnTT checker and language server."
+        },
+        "rattle.rattlePath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Absolute path for standalone compiler help. Bazel uses its own configured compiler."
+        },
+        "rattle.formatterPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Absolute path to Built rattle_format executable (default uses Bazel in the upstream Rattle module)."
+        },
+        "rattle.timeoutSeconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 86400,
+          "default": 900,
+          "scope": "machine",
+          "description": "Deadline in seconds for each foreground tool."
+        },
+        "rattle.target": {
+          "type": "string",
+          "default": "",
+          "description": "Initial Bazel label in the target prompt, for example //:program.",
+          "scope": "resource"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "rattle.newProject",
+        "title": "Create Project…",
+        "category": "Rattle"
+      },
+      {
+        "command": "rattle.verifyFile",
+        "title": "Verify Active File or Owning Target",
+        "category": "Rattle",
+        "icon": "$(play)"
+      },
+      {
+        "command": "rattle.verifyProject",
+        "title": "Verify Project…",
+        "category": "Rattle"
+      },
+      {
+        "command": "rattle.goals",
+        "title": "Inspect Open Goals",
+        "category": "Rattle"
+      },
+      {
+        "command": "rattle.build",
+        "title": "Build Bazel Target…",
+        "category": "Rattle"
+      },
+      {
+        "command": "rattle.run",
+        "title": "Run Bazel Target…",
+        "category": "Rattle"
+      },
+      {
+        "command": "rattle.test",
+        "title": "Test Bazel Target…",
+        "category": "Rattle"
+      },
+      {
+        "command": "rattle.cancel",
+        "title": "Cancel Tool",
+        "category": "Rattle",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "rattle.dashboard",
+        "title": "Show Verification Dashboard",
+        "category": "Rattle"
+      },
+      {
+        "command": "rattle.tools",
+        "title": "Diagnose Toolchain",
+        "category": "Rattle"
+      },
+      {
+        "command": "rattle.settings",
+        "title": "Open Settings",
+        "category": "Rattle"
+      },
+      {
+        "command": "rattle.log",
+        "title": "Show Tool Output",
+        "category": "Rattle"
+      },
+      {
+        "command": "rattle.startAntt",
+        "title": "Start Native AnTT Server",
+        "category": "Rattle"
+      },
+      {
+        "command": "rattle.stopAntt",
+        "title": "Stop Native AnTT Server",
+        "category": "Rattle"
+      },
+      {
+        "command": "rattle.format",
+        "title": "Format with Official Tool",
+        "category": "Rattle"
+      },
+      {
+        "command": "rattle.guide",
+        "title": "Open Walkthrough",
+        "category": "Rattle"
+      },
+      {
+        "command": "rattle.inspect",
+        "title": "Inspect Last Result",
+        "category": "Rattle",
+        "icon": "$(inspect)"
+      },
+      {
+        "command": "rattle.compilerHelp",
+        "title": "Show Standalone Compiler Help",
+        "category": "Rattle"
+      },
+      {
+        "command": "rattle.report",
+        "title": "Open Proof Report",
+        "category": "Rattle",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "rattle.example",
+        "title": "Open Example",
+        "category": "Rattle"
+      },
+      {
+        "command": "rattle.suggest",
+        "title": "Try Autocomplete",
+        "category": "Rattle"
+      },
+      {
+        "command": "rattle.setup",
+        "title": "Configure Toolchain…",
+        "category": "Rattle",
+        "icon": "$(tools)"
+      },
+      {
+        "command": "rattle.visualGuide",
+        "title": "Open Visual Guide",
+        "category": "Rattle",
+        "icon": "$(book)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "rattle.verifyFile",
+        "key": "ctrl+alt+v",
+        "mac": "cmd+alt+v",
+        "when": "editorTextFocus && (editorLangId == rattle || editorLangId == antt)"
+      },
+      {
+        "command": "rattle.goals",
+        "key": "ctrl+alt+g",
+        "mac": "cmd+alt+g",
+        "when": "editorTextFocus && (editorLangId == rattle || editorLangId == antt)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "rattle",
+          "title": "Rattle",
+          "icon": "media/activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "rattle": [
+        {
+          "id": "rattle.proofs",
+          "name": "Verification"
+        },
+        {
+          "id": "rattle.files",
+          "name": "Project"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "rattle.verifyFile",
+          "when": "view == rattle.proofs",
+          "group": "navigation@0"
+        },
+        {
+          "command": "rattle.cancel",
+          "when": "view == rattle.proofs",
+          "group": "navigation@1"
+        },
+        {
+          "command": "rattle.inspect",
+          "when": "view == rattle.proofs",
+          "group": "navigation@2"
+        },
+        {
+          "command": "rattle.report",
+          "when": "view == rattle.proofs",
+          "group": "navigation@3"
+        },
+        {
+          "when": "view == rattle.files",
+          "group": "navigation@0",
+          "command": "rattle.visualGuide"
+        }
+      ],
+      "editor/title": [
+        {
+          "when": "editorLangId == rattle || editorLangId == antt",
+          "group": "navigation@1",
+          "command": "rattle.setup"
+        },
+        {
+          "when": "editorLangId == rattle || editorLangId == antt",
+          "group": "navigation@2",
+          "command": "rattle.visualGuide"
+        }
+      ]
+    },
+    "walkthroughs": [
+      {
+        "id": "start",
+        "title": "Get started with Rattle Language",
+        "description": "Try the editor first. Connect a Linux toolchain when you are ready to check a project.",
+        "steps": [
+          {
+            "id": "read",
+            "title": "Open your first Rattle file",
+            "description": "Start with a disposable example or open an existing .rt file from File → Open File. No compiler is needed.\n[Open Example](command:rattle.example)\n[View Illustrated Guide](command:rattle.visualGuide)",
+            "media": {
+              "markdown": "docs/read.md"
+            },
+            "completionEvents": [
+              "onCommand:rattle.example"
+            ]
+          },
+          {
+            "id": "suggest",
+            "title": "Try autocomplete and hover",
+            "description": "Select keep from the list after ke. Hover over ensures and use Go to Definition on keep. If the list closes, use Trigger Suggest. This offscreen preview uses the bundled grammar and server.\n[Try Autocomplete](command:rattle.suggest)",
+            "media": {
+              "image": "docs/editor.png",
+              "altText": "Rattle example with the keep completion, signature, location and ensures documentation"
+            },
+            "completionEvents": [
+              "onCommand:rattle.suggest"
+            ]
+          },
+          {
+            "id": "create",
+            "title": "Choose a starter project",
+            "description": "Use a trusted window. AnTT is the simplest project for your first proof. Open this walkthrough again in the new project window.\n[Create Project…](command:rattle.newProject)",
+            "media": {
+              "markdown": "docs/create.md"
+            },
+            "completionEvents": [
+              "onCommand:rattle.newProject"
+            ]
+          },
+          {
+            "id": "tools",
+            "title": "Check your workspace host",
+            "description": "See which tools are available in the Output panel. Detection runs no programs. Editing still works if paths are missing.\n[Diagnose Toolchain](command:rattle.tools)",
+            "media": {
+              "markdown": "docs/tools.md"
+            },
+            "completionEvents": [
+              "onCommand:rattle.tools"
+            ]
+          },
+          {
+            "id": "configure",
+            "title": "Set missing tool paths",
+            "description": "Select a tool to open its exact setting. Use the executable on the trusted Linux x64 host. Run detection again after changing a path.\n[Configure Toolchain…](command:rattle.setup)\n[Check Paths Again](command:rattle.tools)",
+            "media": {
+              "markdown": "docs/tools.md"
+            },
+            "completionEvents": [
+              "onCommand:rattle.setup"
+            ]
+          },
+          {
+            "id": "build",
+            "title": "Build and run a Rattle starter",
+            "description": "Optional for AnTT. In the Rattle starter use //:program for both commands. Check each prompt before running code.\n[Build Bazel Target…](command:rattle.build)\n[Run Bazel Target…](command:rattle.run)",
+            "media": {
+              "markdown": "docs/build.md"
+            },
+            "completionEvents": [
+              "onCommand:rattle.build"
+            ]
+          },
+          {
+            "id": "proof",
+            "title": "Verify the project",
+            "description": "Save first. Check the AnTT starter or select the exact Rattle target. On the starter, use //:program. Review the tool, arguments and working folder.\n[Verify Project…](command:rattle.verifyProject)\n[Cancel Tool](command:rattle.cancel)",
+            "media": {
+              "markdown": "docs/proof.md"
+            },
+            "completionEvents": [
+              "onCommand:rattle.verifyProject"
+            ]
+          },
+          {
+            "id": "report",
+            "title": "Find and fix a proof goal",
+            "description": "Open the dashboard and select a finding. In the AnTT starter, restore x in place of ?goal. Save and verify again before reading the new report. This offscreen panel shows the unfinished proof.\n[Show Verification Dashboard](command:rattle.dashboard)\n[Open Proof Report](command:rattle.report)\n[Inspect Last Result](command:rattle.inspect)",
+            "media": {
+              "image": "docs/goal.png",
+              "altText": "Real AnTT report with a goal at line 3, column 16"
+            },
+            "completionEvents": [
+              "onCommand:rattle.dashboard"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "overrides": {
+    "@vscode/vsce": {
+      "minimatch": "11.0.19"
+    }
+  },
+  "author": "Bool Platforms",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BoolPlatforms/rattle-vs-extention.git"
+  },
+  "homepage": "https://github.com/BoolPlatforms/rattle-vs-extention#readme",
+  "bugs": {
+    "url": "https://github.com/BoolPlatforms/rattle-vs-extention/issues"
+  }
+}

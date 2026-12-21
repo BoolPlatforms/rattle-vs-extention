@@ -1,0 +1,20 @@
+name: Bug report
+description: Report a reproducible editor, tool or proof display problem
+body:
+  - type: markdown
+    attributes:
+      value: For security issues or incorrect verification claims use the private reporting instructions in SECURITY.md. Omit credentials, private code, absolute paths and raw checker reports.
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include extension and VS Code versions, workspace host OS and architecture, remote type and upstream revision.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Provide a small public example and exact commands, expected behavior and observed behavior.
+    validations:
+      required: true

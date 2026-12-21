@@ -1,0 +1,44 @@
+name: Test and package
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-fund --no-audit
+      - run: npm audit --audit-level=high
+      - run: npm test
+      - name: Check the installed desktop host if present
+        run: |
+          if test -x /usr/share/code/code && command -v xvfb-run; then
+            VSCODE_PATH=/usr/share/code/code xvfb-run -a npm run test:host
+          else
+            echo "::notice::No desktop host on this runner. Live acceptance is separate."
+          fi
+      - run: npm run package && npm run check:package
+      - name: Check reproducibility
+        run: |
+          sha256sum rattle-language-0.1.0.vsix > SHA256SUMS
+          npm run package
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rattle-language-0.1.0
+          path: |
+            rattle-language-0.1.0.vsix
+            SHA256SUMS
+          if-no-files-found: error
+          retention-days: 14

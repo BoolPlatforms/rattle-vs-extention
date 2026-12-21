@@ -1,0 +1,112 @@
+name: Coordinated 0.1.0 release
+on:
+  workflow_dispatch:
+    inputs:
+      coordinated:
+        description: Also release on GitHub and Open VSX
+        type: boolean
+        default: false
+      sha256:
+        description: Owner-approved SHA-256 of the qualified VSIX
+        required: true
+        type: string
+      confirmation:
+        description: Type PUBLISH v0.1.0 to authorize the selected destinations
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: release-0.1.0
+  cancel-in-progress: false
+env:
+  PACKAGE: rattle-language-0.1.0.vsix
+  EXPECTED: ${{ inputs.sha256 }}
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main' && github.repository == vars.RATTLE_REPOSITORY && github.actor == vars.RATTLE_RELEASE_OWNER && inputs.confirmation == 'PUBLISH v0.1.0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Require exact owner acceptance and registry identity
+        env:
+          APPROVED_COMMIT: ${{ vars.RATTLE_QUALIFIED_COMMIT }}
+          APPROVED_HASH: ${{ vars.RATTLE_QUALIFIED_SHA256 }}
+          APPROVED_PUBLISHER: ${{ vars.RATTLE_PUBLISHER }}
+        run: |
+          [[ "$EXPECTED" =~ ^[0-9a-f]{64}$ ]]
+          test "$APPROVED_COMMIT" = "$GITHUB_SHA"
+          test "$APPROVED_HASH" = "$EXPECTED"
+          test -n "$APPROVED_PUBLISHER"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-fund --no-audit
+      - name: Verify the existing tag, commit and package identity
+        env:
+          APPROVED_PUBLISHER: ${{ vars.RATTLE_PUBLISHER }}
+        run: |
+          test "$(git rev-parse 'v0.1.0^{commit}')" = "$GITHUB_SHA"
+          node -e "const p=require('./package.json'); if(p.publisher!==process.env.APPROVED_PUBLISHER||p.repository?.url!=='https://github.com/'+process.env.GITHUB_REPOSITORY+'.git'||p.name!=='rattle-language'||p.version!=='0.1.0') process.exit(1)"
+      - run: npm audit --audit-level=high
+      - run: npm test
+      - run: npm run package && npm run check:package
+      - run: |
+          printf '%s  %s\n' "$EXPECTED" "$PACKAGE" > SHA256SUMS
+          sha256sum --check SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: approved-vsix
+          path: |
+            rattle-language-0.1.0.vsix
+            SHA256SUMS
+          if-no-files-found: error
+  publish:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: production
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-fund --no-audit
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: approved-vsix
+      - name: Confirm byte identity before distribution
+        run: |
+          printf '%s  %s\n' "$EXPECTED" "$PACKAGE" | sha256sum -c -
+          sha256sum -c SHA256SUMS
+      - name: Stage a GitHub draft against the existing tag
+        if: inputs.coordinated
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.1.0 "$PACKAGE" SHA256SUMS --draft --verify-tag --title 'Rattle Language 0.1.0' --notes-file CHANGELOG.md
+      - name: Publish to Microsoft Marketplace with OIDC
+        run: |
+          printf '%s  %s\n' "$EXPECTED" "$PACKAGE" | sha256sum -c -
+          ./node_modules/.bin/vsce publish --oidc --packagePath "$PACKAGE"
+      - name: Publish to Eclipse Open VSX with OIDC
+        if: inputs.coordinated
+        run: |
+          printf '%s  %s\n' "$EXPECTED" "$PACKAGE" | sha256sum -c -
+          ./node_modules/.bin/ovsx publish --trusted-publishing --packagePath "$PACKAGE"
+      - name: Publish the GitHub draft
+        if: inputs.coordinated
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release edit v0.1.0 --draft=false

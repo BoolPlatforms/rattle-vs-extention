@@ -1,0 +1,15 @@
+node_modules
+dist
+out
+build
+coverage
+reports
+evidence
+release
+package-lock.json
+*.vsix
+*.zip
+*.svg
+*.png
+tests/fixtures
+syntaxes

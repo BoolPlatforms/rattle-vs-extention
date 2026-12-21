@@ -1,0 +1,162 @@
+{
+  "antt": {
+    "kernel_build": "src-037afec59b412f897e87a2d9bd3b4d1a606fd9c339bd07db2dd0c0265f016add.bid-df323cd4fb4d9eeb5813d3ee71e279a731b7467f",
+    "version": "0.0.0"
+  },
+  "caught": [],
+  "counters": {
+    "elab_micros": 5967,
+    "elab_peak_bytes": 776,
+    "elab_peak_charged_bytes": 776,
+    "elab_steps": 15,
+    "generated_steps": 0,
+    "kernel_micros": 0,
+    "kernel_peak_bytes": 0,
+    "kernel_peak_charged_bytes": 0,
+    "kernel_steps": 0,
+    "metas_created": 1,
+    "metas_solved": 0
+  },
+  "declarations": [
+    {
+      "assumed": false,
+      "auxiliary": [],
+      "clauses_unconfirmed": true,
+      "counters": {
+        "elab_micros": 5967,
+        "kernel_micros": 0,
+        "metas_created": 1,
+        "metas_solved": 0
+      },
+      "depends_on": [],
+      "depends_on_holes": [],
+      "depends_on_unadmitted": [],
+      "errors": [],
+      "goals": [
+        {
+          "boundary": [],
+          "cofibration": null,
+          "computed": null,
+          "context": [
+            {
+              "in_scope": true,
+              "kind": "term",
+              "name": "A",
+              "note": null,
+              "type": {
+                "glued": "Type 0"
+              },
+              "value": null
+            },
+            {
+              "in_scope": true,
+              "kind": "term",
+              "name": "x",
+              "note": null,
+              "type": {
+                "glued": "A"
+              },
+              "value": null
+            }
+          ],
+          "goal": {
+            "glued": "A"
+          },
+          "id": "identity/?0",
+          "name": "goal",
+          "normal_note": null,
+          "probe": null,
+          "span": {
+            "bytes": [
+              117,
+              122
+            ],
+            "end": [
+              3,
+              21
+            ],
+            "file": "/sample/src/Lib.antt",
+            "start": [
+              3,
+              16
+            ]
+          },
+          "unreachable": null
+        }
+      ],
+      "kernel": null,
+      "kernel_checked": false,
+      "kind": "definition",
+      "memory": {
+        "elaboration_peak_bytes": 776,
+        "elaboration_peak_charged_bytes": 776,
+        "kernel_peak_bytes": 0,
+        "kernel_peak_charged_bytes": 0
+      },
+      "name": "identity",
+      "notes": [],
+      "obligations": [],
+      "reused": false,
+      "signature": "admitted",
+      "span": {
+        "bytes": [
+          66,
+          74
+        ],
+        "end": [
+          2,
+          9
+        ],
+        "file": "/sample/src/Lib.antt",
+        "start": [
+          2,
+          1
+        ]
+      },
+      "status": "has-holes",
+      "steps": {
+        "elaboration": 15,
+        "generated": 0,
+        "kernel": 0,
+        "largest_task": {
+          "elaboration": 15,
+          "kernel": 0
+        },
+        "phases": {
+          "clauses": 0,
+          "confirmation": 0,
+          "signature": 10,
+          "terms": 5,
+          "unification": 0,
+          "zonking": 0
+        },
+        "spent": null,
+        "toil": {
+          "allowed": 1600000000,
+          "elaboration": 26,
+          "kernel": null
+        }
+      }
+    }
+  ],
+  "elaborated_this_run": true,
+  "file": "/sample/src/Lib.antt",
+  "holes": {
+    "declarations": 1,
+    "goals": 1
+  },
+  "module": "demo",
+  "modules": [],
+  "origin": "elaborated this run",
+  "reused_declarations": 0,
+  "stopped": null,
+  "trust": {
+    "assumed": [],
+    "clean": true,
+    "native_extensions": [],
+    "on_trust": [],
+    "on_trust_elsewhere": 0
+  },
+  "unused_use": [],
+  "verdict": "rejected:user"
+}

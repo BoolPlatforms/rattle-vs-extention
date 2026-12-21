@@ -1,0 +1,44 @@
+{
+  "Function": {
+    "prefix": "fn",
+    "body": [
+      "fn ${1:name}(${2:x: u8}) -> ${3:u8} {",
+      "\t${0:x}",
+      "}"
+    ],
+    "description": "Function"
+  },
+  "Total identity": {
+    "prefix": "total",
+    "body": [
+      "#[total]",
+      "fn ${1:identity}(x: u8) -> u8",
+      "\tensures { result ≡ x }",
+      "{",
+      "\tx",
+      "}"
+    ],
+    "description": "Total identity"
+  },
+  "Precondition": {
+    "prefix": "req",
+    "body": [
+      "requires { ${1:x < 9} }"
+    ],
+    "description": "Precondition"
+  },
+  "Postcondition": {
+    "prefix": "ens",
+    "body": [
+      "ensures { ${1:result ≡ x} }"
+    ],
+    "description": "Postcondition"
+  },
+  "Import into clauses": {
+    "prefix": "ghost",
+    "body": [
+      "ghost { from ${1:std.List} use ${2:map} };"
+    ],
+    "description": "Import into clauses"
+  }
+}

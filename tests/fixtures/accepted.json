@@ -1,0 +1,133 @@
+{
+  "antt": {
+    "kernel_build": "src-037afec59b412f897e87a2d9bd3b4d1a606fd9c339bd07db2dd0c0265f016add.bid-df323cd4fb4d9eeb5813d3ee71e279a731b7467f",
+    "version": "0.0.0"
+  },
+  "caught": [],
+  "counters": {
+    "elab_micros": 118,
+    "elab_peak_bytes": 736,
+    "elab_peak_charged_bytes": 736,
+    "elab_steps": 23,
+    "generated_steps": 0,
+    "kernel_micros": 101,
+    "kernel_peak_bytes": 144,
+    "kernel_peak_charged_bytes": 144,
+    "kernel_steps": 11,
+    "metas_created": 0,
+    "metas_solved": 0
+  },
+  "declarations": [
+    {
+      "assumed": false,
+      "auxiliary": [
+        {
+          "body": "(not printed: it is what the declaration's own text elaborates to)",
+          "name": "demo.identity.@unfolding",
+          "type": "(A : Type 0) → A → A",
+          "what": "the declaration's body, which it equals where it unfolds"
+        }
+      ],
+      "clauses_unconfirmed": false,
+      "counters": {
+        "elab_micros": 118,
+        "kernel_micros": 101,
+        "metas_created": 0,
+        "metas_solved": 0
+      },
+      "depends_on": [
+        "demo.@{identity}"
+      ],
+      "depends_on_holes": [],
+      "depends_on_unadmitted": [],
+      "errors": [],
+      "goals": [],
+      "kernel": {
+        "auxiliaries": [
+          {
+            "body_hash": "65d0637d089e59411034f147c0434a6a780f304e187c2d7b948e15e16355a7f5",
+            "interface_hash": "1272cf91387885a402d36a6730b5e26091df20088d835ae7627cf4947f669b08",
+            "name": "demo.identity.@unfolding"
+          }
+        ],
+        "body_hash": null,
+        "interface_hash": "0e7598f23cddb0719f9814200a4303541390865583b7f1ce0119632dda39a559",
+        "item": "def",
+        "name": "demo.identity",
+        "sorts": []
+      },
+      "kernel_checked": true,
+      "kind": "definition",
+      "memory": {
+        "elaboration_peak_bytes": 736,
+        "elaboration_peak_charged_bytes": 736,
+        "kernel_peak_bytes": 144,
+        "kernel_peak_charged_bytes": 144
+      },
+      "name": "identity",
+      "notes": [],
+      "obligations": [],
+      "reused": false,
+      "signature": "admitted",
+      "span": {
+        "bytes": [
+          66,
+          74
+        ],
+        "end": [
+          2,
+          9
+        ],
+        "file": "/sample/src/Lib.antt",
+        "start": [
+          2,
+          1
+        ]
+      },
+      "status": "admitted",
+      "steps": {
+        "elaboration": 23,
+        "generated": 0,
+        "kernel": 11,
+        "largest_task": {
+          "elaboration": 23,
+          "kernel": 10
+        },
+        "phases": {
+          "clauses": 0,
+          "confirmation": 0,
+          "signature": 13,
+          "terms": 5,
+          "unification": 0,
+          "zonking": 5
+        },
+        "spent": null,
+        "toil": {
+          "allowed": 1600000000,
+          "elaboration": 32,
+          "kernel": 0
+        }
+      }
+    }
+  ],
+  "elaborated_this_run": true,
+  "file": "/sample/src/Lib.antt",
+  "holes": {
+    "declarations": 0,
+    "goals": 0
+  },
+  "module": "demo",
+  "modules": [],
+  "origin": "elaborated this run",
+  "reused_declarations": 0,
+  "stopped": null,
+  "trust": {
+    "assumed": [],
+    "clean": true,
+    "native_extensions": [],
+    "on_trust": [],
+    "on_trust_elsewhere": 0
+  },
+  "unused_use": [],
+  "verdict": "accepted"
+}

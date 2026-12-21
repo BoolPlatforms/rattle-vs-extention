@@ -1,0 +1,10 @@
+name: Feature request
+description: Suggest a workflow or language improvement
+body:
+  - type: textarea
+    id: use-case
+    attributes:
+      label: What do you need to accomplish?
+      description: Give a minimal example and, where possible, a link to the corresponding upstream documentation or source.
+    validations:
+      required: true
