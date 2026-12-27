@@ -102,3 +102,21 @@ test("source editor exposes setup and guide without starting a compiler", () => 
         assert(manifest.contributes.commands.find((c) => c.command === item.command)?.icon);
     }
 });
+
+test("proof exercise compares recorded results without executing a checker", () => {
+    const html = visualGuideHtml();
+    assert.match(html, /id="start" checked/);
+    assert.match(html, /id="fix"/);
+    assert.match(html, /Switching answers never checks your files/);
+    assert.match(html, /command:rattle.dashboard/);
+    assert.match(html, /command:rattle.report/);
+    assert.match(
+        html,
+        /identity A x = <strong class="hole">\?goal<\/strong><strong class="answer">x/,
+    );
+});
+
+test("Marketplace details link to the publisher website", () => {
+    assert.equal(manifest.homepage, "https://www.boolplatforms.com");
+    assert.ok(vsixDetails(manifest).includes("[Bool Platforms](" + manifest.homepage + ")"));
+});

@@ -1,6 +1,6 @@
 {
   "name": "rattle-language",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "dependencies": {
     "vscode-languageclient": "9.0.1",
@@ -21,7 +21,7 @@
     "yauzl-promise": "4.0.0"
   },
   "displayName": "Rattle Language",
-  "description": "Edit Rattle contracts and AnTT proofs. Explore completions, inspect proof goals and check your toolchain. By Bool Platforms.",
+  "description": "Write Rattle contracts with autocomplete and navigation. Explore AnTT proofs with interactive examples and a proof dashboard. By Bool Platforms.",
   "publisher": "RattleLanguage",
   "license": "Apache-2.0",
   "icon": "media/icon.png",
@@ -486,7 +486,7 @@
     "type": "git",
     "url": "https://github.com/BoolPlatforms/rattle-vs-extention.git"
   },
-  "homepage": "https://github.com/BoolPlatforms/rattle-vs-extention#readme",
+  "homepage": "https://www.boolplatforms.com",
   "bugs": {
     "url": "https://github.com/BoolPlatforms/rattle-vs-extention/issues"
   }

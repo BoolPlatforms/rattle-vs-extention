@@ -8,4 +8,4 @@ Describe the user-visible behavior and relevant upstream revision.
 - [ ] I separated simulated results from live tool evidence.
 - [ ] I reviewed trust, cancellation and stale-result handling.
 - [ ] I excluded generated outputs, credentials and private sources.
-- [ ] I kept the extension version at 0.1.0.
+- [ ] I kept the extension version at 0.1.1.

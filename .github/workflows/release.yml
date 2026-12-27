@@ -1,4 +1,4 @@
-name: Coordinated 0.1.0 release
+name: Coordinated 0.1.1 release
 on:
   workflow_dispatch:
     inputs:
@@ -11,20 +11,20 @@ on:
         required: true
         type: string
       confirmation:
-        description: Type PUBLISH v0.1.0 to authorize the selected destinations
+        description: Type PUBLISH v0.1.1 to authorize the selected destinations
         required: true
         type: string
 permissions:
   contents: read
 concurrency:
-  group: release-0.1.0
+  group: release-0.1.1
   cancel-in-progress: false
 env:
-  PACKAGE: rattle-language-0.1.0.vsix
+  PACKAGE: rattle-language-0.1.1.vsix
   EXPECTED: ${{ inputs.sha256 }}
 jobs:
   prepare:
-    if: github.ref == 'refs/heads/main' && github.repository == vars.RATTLE_REPOSITORY && github.actor == vars.RATTLE_RELEASE_OWNER && inputs.confirmation == 'PUBLISH v0.1.0'
+    if: github.ref == 'refs/heads/main' && github.repository == vars.RATTLE_REPOSITORY && github.actor == vars.RATTLE_RELEASE_OWNER && inputs.confirmation == 'PUBLISH v0.1.1'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -51,8 +51,8 @@ jobs:
         env:
           APPROVED_PUBLISHER: ${{ vars.RATTLE_PUBLISHER }}
         run: |
-          test "$(git rev-parse 'v0.1.0^{commit}')" = "$GITHUB_SHA"
-          node -e "const p=require('./package.json'); if(p.publisher!==process.env.APPROVED_PUBLISHER||p.repository?.url!=='https://github.com/'+process.env.GITHUB_REPOSITORY+'.git'||p.name!=='rattle-language'||p.version!=='0.1.0') process.exit(1)"
+          test "$(git rev-parse 'v0.1.1^{commit}')" = "$GITHUB_SHA"
+          node -e "const p=require('./package.json'); if(p.publisher!==process.env.APPROVED_PUBLISHER||p.repository?.url!=='https://github.com/'+process.env.GITHUB_REPOSITORY+'.git'||p.name!=='rattle-language'||p.version!=='0.1.1') process.exit(1)"
       - run: npm audit --audit-level=high
       - run: npm test
       - run: npm run package && npm run check:package
@@ -63,7 +63,7 @@ jobs:
         with:
           name: approved-vsix
           path: |
-            rattle-language-0.1.0.vsix
+            rattle-language-0.1.1.vsix
             SHA256SUMS
           if-no-files-found: error
   publish:
@@ -95,7 +95,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v0.1.0 "$PACKAGE" SHA256SUMS --draft --verify-tag --title 'Rattle Language 0.1.0' --notes-file CHANGELOG.md
+          gh release create v0.1.1 "$PACKAGE" SHA256SUMS --draft --verify-tag --title 'Rattle Language 0.1.1' --notes-file CHANGELOG.md
       - name: Publish to Microsoft Marketplace with OIDC
         run: |
           printf '%s  %s\n' "$EXPECTED" "$PACKAGE" | sha256sum -c -
@@ -109,4 +109,4 @@ jobs:
         if: inputs.coordinated
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release edit v0.1.0 --draft=false
+        run: gh release edit v0.1.1 --draft=false

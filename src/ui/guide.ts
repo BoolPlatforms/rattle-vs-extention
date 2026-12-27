@@ -4,13 +4,16 @@ import { readFile } from "node:fs/promises";
 // This panel contains only trusted, packaged HTML. No workspace source or tool output.
 export function visualGuide(context: v.ExtensionContext) {
     let panel: v.WebviewPanel | undefined;
+    function revealExisting() {
+        if (!panel) return false;
+        panel.reveal();
+        return true;
+    }
     context.subscriptions.push({ dispose: () => panel?.dispose() });
     return async () => {
+        if (revealExisting()) return;
         const html = await readFile(context.asAbsolutePath("dist/guide.html"), "utf8");
-        if (panel) {
-            panel.reveal();
-            return;
-        }
+        if (revealExisting()) return;
         const view = v.window.createWebviewPanel(
             "rattle.visualGuide",
             "Rattle · Visual guide",
@@ -22,6 +25,9 @@ export function visualGuide(context: v.ExtensionContext) {
                     "rattle.example",
                     "rattle.suggest",
                     "rattle.setup",
+                    "rattle.newProject",
+                    "rattle.dashboard",
+                    "rattle.report",
                     "rattle.guide",
                 ],
             },

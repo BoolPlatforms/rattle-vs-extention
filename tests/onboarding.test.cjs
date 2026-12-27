@@ -49,7 +49,7 @@ test("the walkthrough references packaged media and registered commands", () => 
 test("display credit and all four PNGs survive local and repository packaging modes", () => {
     assert.equal(manifest.author, "Bool Platforms");
     assert.equal(manifest.displayName, "Rattle Language");
-    assert.equal(manifest.version, "0.1.0");
+    assert.equal(manifest.version, "0.1.1");
     const local = details({}),
         publicSource = details({
             repository: { url: "https://github.com/owner/repo.git" },

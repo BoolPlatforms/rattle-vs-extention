@@ -59,29 +59,44 @@ function visualGuideHtml() {
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-body{max-width:840px;margin:auto;padding:28px 5% 52px;line-height:1.6;font:var(--vscode-font-size) var(--vscode-font-family);color:var(--vscode-foreground);background:var(--vscode-editor-background)}
-header{display:flex;align-items:center;gap:16px}header img{width:72px;height:72px}
-h1{font-size:1.95rem;line-height:1.2;margin:0 0 4px}h2{font-size:1.35rem;margin:30px 0 8px}
-p{max-width:75ch;line-height:1.55}small,figcaption{color:var(--vscode-descriptionForeground);line-height:1.5}
-figure{margin:20px 0}figure img{display:block;width:100%;height:auto;margin:0 0 8px}
-a{display:inline-block;padding:7px 12px;margin:3px 6px 3px 0;border-radius:4px;background:var(--vscode-button-background);color:var(--vscode-button-foreground);text-decoration:none}
-a:hover{background:var(--vscode-button-hoverBackground);color:var(--vscode-button-foreground)}a:focus-visible{outline:2px solid var(--vscode-focusBorder);outline-offset:2px}
-code{font-family:var(--vscode-editor-font-family);background:var(--vscode-textCodeBlock-background);padding:1px 4px}
+*{box-sizing:border-box}
+body{margin:auto;max-width:980px;padding:32px 5%;font:var(--vscode-font-size,15px)/1.55 var(--vscode-font-family,system-ui);background:var(--vscode-editor-background,#14171c);color:var(--vscode-foreground,#edf0f4)}
+header,section{border:1px solid var(--vscode-contrastBorder,var(--vscode-panel-border,#38404b));border-radius:14px;padding:clamp(14px,3vw,28px);margin-bottom:16px}
+header{background:linear-gradient(115deg,#ff762018,transparent 70%);display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+header img{width:74px}header div{flex:1;min-width:min(100%,210px)}
+h1,h2,p,figure{margin:0 0 12px}h1{font-size:2em;line-height:1.15;letter-spacing:-.04em;margin:4px 0}
+h2{font-size:1.35em}small,figcaption{color:var(--vscode-descriptionForeground,#bfc7d1)}
+b{font-size:.8em;letter-spacing:.13em;text-transform:uppercase;color:var(--vscode-textLink-foreground,#ffac72)}
+a,label,summary{cursor:pointer}a,label{display:inline-block;padding:8px 14px;border-radius:6px;margin:4px 6px 4px 0;text-decoration:none;background:var(--vscode-button-secondaryBackground,#303844);color:var(--vscode-button-secondaryForeground,#fff)}
+a:first-of-type,label:has(:checked){background:#ff893d;color:#18120f;font-weight:600}
+a:hover,label:hover,summary:hover{text-decoration:underline}a:focus-visible,label:focus-within,summary:focus-visible{outline:2px solid var(--vscode-focusBorder,#ffa260);outline-offset:3px}
+summary{padding:10px 0;font-weight:600}
+img{max-width:100%;border-radius:8px}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{padding:0}
+input{accent-color:#222;margin:0 6px 0 0}
+pre{overflow:auto;background:var(--vscode-textCodeBlock-background,#0b0e13);padding:16px;border-radius:8px}
+strong{color:var(--vscode-textLink-foreground,#ffab6d)}
+fieldset:has(#fix:checked) .hole,fieldset:has(#start:checked) .answer{display:none}
 </style></head><body>
-<header><img alt="" src="${logo}"><div><h1>Rattle Language</h1><small>Bool Platforms · 0.1.0</small></div></header>
-<h2>Read your first contract</h2>
-<p>Open a scratch file. Hover over <code>ensures</code> and jump from the call to <code>keep</code> to its definition. In the autocomplete exercise, select <code>keep</code> after <code>ke</code>.</p>
+<header><img alt="" src="${logo}"><div><small>Bool Platforms · ${require("../package.json").version}</small>
+<h1>Rattle Language</h1>Explore a contract or solve a proof. No compiler needed for these examples.</div></header>
+<section><b>01 &nbsp; Rattle</b><h2>What does this function promise?</h2>
+<p>Open the example and hover over <code>ensures</code>. The function promises to return its input unchanged. Try completing <code>ke</code> to call it.</p>
 <a href="command:rattle.example">Open example</a><a href="command:rattle.suggest">Try autocomplete</a>
-<figure><img src="${editor}" alt="The keep function, its completion, signature and postcondition"><figcaption>Offscreen preview from the grammar and language server. This example has no main function.</figcaption></figure>
-<h2>Find the compiler</h2>
-<p>The editor works on its own. To compile, connect to a trusted Linux x64 workspace with AVX2 and a bootstrapped Rattle toolchain. On macOS use Remote SSH. Select the tools icon in the editor to inspect paths.</p>
-<p>Choose Create Project and select the Rattle starter. Open <code>src/main.rt</code>. Build or run <code>//:program</code> with Bazel. A successful build alone does not prove a contract.</p>
-<a href="command:rattle.setup">Configure toolchain</a><a href="command:rattle.guide">Open walkthrough</a>
-<h2>Read a proof report</h2>
-<p>In an AnTT standalone project, replace the final <code>x</code> in <code>src/Lib.antt</code> with <code>?goal</code>. Save and verify the project. Select the finding in Verification to locate the goal.</p>
-<figure><img src="${goal}" alt="One unresolved goal in Lib.antt"><figcaption>Recorded AnTT example · unresolved goal on line 3</figcaption></figure>
-<p>The goal needs a value of type <code>A</code>. The context already contains <code>x</code> of that type. Restore it, save and verify again.</p>
-<figure><img src="${verified}" alt="Corrected starter with zero goals"><figcaption>Recorded AnTT example · offscreen proof report for the corrected starter. Use Open Proof Report for your own result.</figcaption></figure>
+<details><summary>Preview the editor</summary><img src="${editor}" alt="Completion and hover for keep"><p>Offscreen preview. This scratch example has no main function.</p></details></section>
+<section><b>02 &nbsp; AnTT · Recorded example</b><h2>Fill the missing proof</h2>
+<fieldset><legend>The function needs a value of type A. Which expression completes it?</legend>
+<label><input type="radio" name="proof" id="start" checked>Leave ?goal</label>
+<label><input type="radio" name="proof" id="fix">Use x</label>
+<pre>identity : (A : Type 0) → A → A
+identity A x = <strong class="hole">?goal</strong><strong class="answer">x</strong></pre>
+<figure class="hole"><p>One goal remains. Look for a value of type A in the context below.</p><img src="${goal}" alt="Recorded goal on line 3. The context includes x of type A."></figure>
+<figure class="answer"><p>The argument x already has type A. Returning it closes the goal.</p><img src="${verified}" alt="Recorded corrected example with zero remaining goals"></figure>
+</fieldset><small>These are recorded AnTT reports. Switching answers never checks your files.</small></section>
+<section><b>03 &nbsp; Your workspace</b><h2>Check your own code</h2>
+<p>Connect to a trusted Linux x64 workspace. For AnTT, create a standalone project, edit src/Lib.antt, save and choose Rattle: Verify Project. Open the dashboard to jump to a finding.</p>
+<a href="command:rattle.setup">Configure tools</a><a href="command:rattle.newProject">Create project</a><a href="command:rattle.dashboard">Proof dashboard</a><a href="command:rattle.report">Last report</a><a href="command:rattle.guide">Walkthrough</a>
+<details><summary>Build a Rattle program</summary>Use Linux x64 with AVX2, Bazel and a bootstrapped compiler. From macOS use Remote SSH. Create the Rattle starter, open src/main.rt and build or run //:program. A build alone does not establish a proof.</details></section>
 </body></html>`;
 }
 module.exports = { images, details, vsixDetails, visualGuideHtml };

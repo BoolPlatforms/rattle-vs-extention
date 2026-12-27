@@ -2,15 +2,15 @@
 
 # Rattle Language
 
-Write Rattle code and check AnTT proofs in VS Code. Start editing without a compiler.
+Explore Rattle contracts, complete code and inspect AnTT proofs in VS Code. Try the interactive proof exercise without installing a compiler.
 
-Built by **Bool Platforms**. This independent project is unaffiliated with Anthropic.
+Built by **[Bool Platforms](https://www.boolplatforms.com)**. This independent project is unaffiliated with Anthropic.
 
 ## Get started
 
-1. In VS Code 1.96 or later, open **Extensions → … → Install from VSIX…** and select `rattle-language-0.1.0.vsix`.
-2. Open the Command Palette with **Ctrl+Shift+P** or **Cmd+Shift+P** on Mac.
-3. Choose **Rattle: Open Example**. Hover over `ensures` or jump to the definition of `keep`.
+1. [Install Rattle Language](https://marketplace.visualstudio.com/items?itemName=RattleLanguage.rattle-language) in VS Code 1.96 or later.
+2. Press **Ctrl+Shift+P** (**Cmd+Shift+P** on Mac) and choose **Rattle: Open Visual Guide**.
+3. Try autocomplete, then switch from **Leave ?goal** to **Use x**. Compare the recorded reports to see why the proof closes.
 
 ## Explore the editor
 

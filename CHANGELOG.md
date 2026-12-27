@@ -1,3 +1,9 @@
+# Rattle Language 0.1.1
+
+- Compare a missing proof with its solution in the offline Visual Guide.
+- Open project creation, the proof dashboard and your latest report directly from the guide.
+- Follow the Bool Platforms link from the extension overview.
+
 # Rattle Language 0.1.0
 
 Initial independent community release for Rattle and AnTT.
