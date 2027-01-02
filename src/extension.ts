@@ -145,6 +145,19 @@ export async function activate(ctx: v.ExtensionContext) {
     const start = performance.now();
     await startLocal();
     log.appendLine("Bundled LSP ready in " + Math.round(performance.now() - start) + " ms");
+    ctx.subscriptions.push(v.languages.registerCodeLensProvider(
+        { language: "rattle", scheme: "file" },
+        { provideCodeLenses(document) {
+            const lenses: v.CodeLens[] = [];
+            const lines = document.getText().split(/\r?\n/);
+            for (let i = 0; i < lines.length; i++) if (/^\s*fn\s+main\s*\(/.test(lines[i])) {
+                const range = new v.Range(i, 0, i, lines[i].length);
+                lenses.push(new v.CodeLens(range, { title: "Build Bazel target", command: "rattle.build" }));
+                lenses.push(new v.CodeLens(range, { title: "Run Bazel target", command: "rattle.run" }));
+            }
+            return lenses;
+        } },
+    ));
 }
 export async function deactivate() {
     await Promise.all([native?.stop(), local?.stop()]);

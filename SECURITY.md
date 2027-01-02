@@ -1,6 +1,6 @@
 # Security policy
 
-The current release is 0.1.1. Treat any incorrect Verified state, trust bypass, unintended command execution or disclosure of project data as a security issue.
+The current release is 0.2.0. Treat any incorrect Verified state, trust bypass, unintended command execution or disclosure of project data as a security issue.
 
 Use the repository's Security tab and **Report a vulnerability** for private disclosure. If private reporting is unavailable, request a private contact channel from the maintainer without sharing sensitive details in a public issue. Include a minimal synthetic example, the extension and upstream versions, workspace host and the expected behavior. Remove credentials, local paths, customer files and unrelated proof terms.
 

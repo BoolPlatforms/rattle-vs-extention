@@ -17,7 +17,7 @@ exports.run = async () => {
             activationMs: performance.now() - start,
         }),
     );
-    assert.equal(ext.packageJSON.version, "0.1.1");
+    assert.equal(ext.packageJSON.version, "0.2.0");
     for (const [file, language] of [
         ["separate.rt", "rattle"],
         ["Lib.antt", "antt"],

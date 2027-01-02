@@ -1,4 +1,9 @@
-# Rattle Language 0.1.1
+# Rattle Language 0.2.0
+
+- Added a bounded Bazel version probe to Toolchain Doctor.
+- Added Build and Run CodeLens above Rattle fn main declarations.
+
+# Rattle Language 0.2.0
 
 - Compare a missing proof with its solution in the offline Visual Guide.
 - Open project creation, the proof dashboard and your latest report directly from the guide.

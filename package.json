@@ -1,6 +1,6 @@
 {
   "name": "rattle-language",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": true,
   "dependencies": {
     "vscode-languageclient": "9.0.1",

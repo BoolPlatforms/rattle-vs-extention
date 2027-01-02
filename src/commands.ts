@@ -69,7 +69,7 @@ export class Commands {
             { preview: true },
         );
     }
-    diagnose() {
+    async diagnose() {
         this.log.show();
         this.log.appendLine(
             "Host " +
@@ -79,12 +79,28 @@ export class Commands {
                 " · supported tool host = " +
                 platformAllowed(),
         );
-        for (const name of ["bazel", "antt", "rattle", "formatter"] as Tool[])
-            this.log.appendLine(
-                name +
-                    ": " +
-                    (detect(name) ?? "Not on PATH or configured. Set rattle." + name + "Path."),
-            );
+        for (const name of ["bazel", "antt", "rattle", "formatter"] as Tool[]) {
+            const exe = detect(name);
+            if (!exe) {
+                this.log.appendLine(name + ": not found. Configure rattle." + name + "Path.");
+                continue;
+            }
+            this.log.appendLine(name + ": " + exe);
+            if (name === "bazel") {
+                try {
+                    const result = await execute(
+                        { exe, args: ["--version"], cwd: roots()[0] ?? os.tmpdir() },
+                        5,
+                        new AbortController().signal,
+                    );
+                    this.log.appendLine(result.code === 0
+                        ? "  " + (result.out || result.err).trim()
+                        : "  version probe unavailable (exit " + result.code + ")");
+                } catch (error) {
+                    this.log.appendLine("  version probe failed: " + String(error));
+                }
+            } else this.log.appendLine("  present; version probe not documented for this executable");
+        }
         for (const root of roots())
             for (const rel of [
                 "build/rattle",

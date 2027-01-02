@@ -3,9 +3,9 @@ const fs = require("node:fs"),
     assert = require("node:assert/strict");
 const yauzl = require("yauzl-promise");
 const p = require("../package.json");
-const filename = "rattle-language-0.1.1.vsix";
+const filename = "rattle-language-0.2.0.vsix";
 async function verify() {
-    assert.equal(p.version, "0.1.1");
+    assert.equal(p.version, "0.2.0");
     const zip = await yauzl.open(filename);
     const entries = new Map();
     try {
@@ -67,7 +67,7 @@ async function verify() {
         "capabilities",
     ])
         assert.deepEqual(pkg[k], p[k]);
-    assert(entries.get("extension.vsixmanifest").includes('Version="0.1.1"'));
+    assert(entries.get("extension.vsixmanifest").includes('Version="0.2.0"'));
     assert.equal(pkg.publisher, "RattleLanguage");
     assert(entries.get("extension.vsixmanifest").includes('Publisher="RattleLanguage"'));
     const readme = entries.get("extension/readme.md").toString("utf8");

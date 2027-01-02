@@ -37,7 +37,7 @@ test("activation against VS Code API double registers all commands and both view
             }),
             onDidChangeTextDocument: stub,
         },
-        languages: { createDiagnosticCollection: () => ({ clear() {} }) },
+        languages: { createDiagnosticCollection: () => ({ clear() {} }), registerCodeLensProvider: stub },
     };
     Module._load = function (name, ...args) {
         if (name === "vscode") return api;

@@ -2,7 +2,7 @@
 const { spawnSync } = require("node:child_process");
 const path = require("node:path");
 const manifest = require("../package.json");
-if (manifest.version !== "0.1.1") throw Error("This workflow only packages 0.1.1");
+if (manifest.version !== "0.2.0") throw Error("This workflow only packages 0.2.0");
 const cli = path.resolve("node_modules/@vscode/vsce/vsce");
 const fs = require("node:fs");
 const { vsixDetails } = require("./details.cjs");
@@ -20,7 +20,7 @@ const run = spawnSync(
             ? ["--githubBranch", "main"]
             : ["--allow-missing-repository", "--no-rewrite-relative-links"]),
         "--out",
-        "rattle-language-0.1.1.vsix",
+        "rattle-language-0.2.0.vsix",
     ],
     {
         stdio: "inherit",
